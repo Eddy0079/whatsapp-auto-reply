@@ -1,0 +1,8 @@
+# Block direct web access to files that are only meant to be included by PHP,
+# plus the webhook debug log. (install.php stays reachable until you delete it.)
+<FilesMatch "^(config|lib|reply)\.php$">
+  Require all denied
+</FilesMatch>
+<Files "webhook.log">
+  Require all denied
+</Files>
